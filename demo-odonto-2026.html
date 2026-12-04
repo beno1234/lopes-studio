@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Clínica Sorriso Norte · Modelo de site para clínica odontológica | Lopes Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighbourhood dental clinic, calm and trustworthy
+   IDEA the clinic's appointment book: free slots you tap and confirm
+   PICTURE a large illustrated tooth with a live "próximos horários" card overlapping it
+   COLOUR lilac ground, deep violet ink, mint for action, coral for a single highlight
+   TYPE Plus Jakarta Sans 800 + 400
+   LAYOUT laptop: title and slots left, tooth scene right; phone: title, scene with card, slots */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d24);--lil:light-dark(#efeaff,#1d1538);--card:light-dark(#ffffff,#221a42);--ink:light-dark(#1d1340,#f1edff);--mute:light-dark(#5b5378,#b7aedb);--mint:#14b88f;--mintd:light-dark(#0c7d61,#4fe0b9);--coral:#ff7a59;--line:light-dark(#e1d9fb,#352a62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:7px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px}
+.logo{font-weight:800;font-size:21px;display:flex;align-items:center;gap:8px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}nav .links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.hero{background:var(--lil);padding-top:0}
+.hgrid{display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,5.2vw,64px)}
+.hero p{font-size:18px;color:var(--mute);max-width:30em;margin:16px 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;border:0;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--mint);color:#04261d}.btn.s{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;font-size:15px;color:var(--mute)}
+.trust b{display:block;font-size:24px;color:var(--ink)}
+.scene{position:relative;min-height:440px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.slots{position:absolute;left:4%;bottom:4%;width:min(330px,74%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 14px 30px rgba(29,19,64,.14)}
+.slots h3{font-size:16px;margin-bottom:10px}
+.days{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+.days button,.times button{font:700 14px "Plus Jakarta Sans",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer;min-height:40px}
+.days button{padding:4px 10px;line-height:1.2;flex:0 0 auto}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.days button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+@media(max-width:600px){nav .links{display:none}.scene{min-height:0}.scene svg{position:relative;height:220px}.slots{position:relative;left:auto;bottom:auto;width:100%;margin-top:-30px}}
+.conf{margin-top:10px;font-size:14px;color:var(--mintd);font-weight:700;min-height:22px}
+.sec h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 26px;max-width:40em}
+.trat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tc{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.tc svg{width:44px;height:44px}
+.tc h3{font-size:20px;margin:12px 0 6px}.tc p{margin:0;color:var(--mute);font-size:15px}
+.tc .pr{margin-top:12px;font-weight:800;white-space:nowrap}
+.ba{display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cmp{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:#2a1e52}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:#fff;transform:translateX(-50%)}
+.cmp .tag{position:absolute;top:12px;font-size:13px;font-weight:700;background:rgba(255,255,255,.9);color:#1d1340;border-radius:8px;padding:3px 9px}
+input[type=range]{width:100%;margin-top:14px;accent-color:var(--mint);height:32px}
+.conv{display:flex;flex-wrap:wrap;gap:10px}
+.conv span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;background:var(--card)}
+.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font-weight:700;cursor:pointer;font-size:17px}.faq p{color:var(--mute);margin:8px 0 0}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.info div{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card)}
+.info h3{font-size:19px;margin-bottom:6px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:3px 0}.hours td:last-child{text-align:right;white-space:nowrap}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+</style>
+</head>
+<body>
+
+<div class="demo"><a href="index.html" style="color:inherit;font-weight:700">← Lopes Studio</a> · Modelo de demonstração · nome, preços e horários são exemplos</div>
+
+<header class="hero band">
+ <div class="wrap">
+  <nav><div class="logo"><svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 4c-6 0-9 5-9 11 0 8 4 10 5 16 1 5 2 7 4 7 3 0 3-9 8-9s5 9 8 9c2 0 3-2 4-7 1-6 5-8 5-16 0-6-3-11-9-11-4 0-5 2-8 2s-4-2-8-2z" fill="#14b88f"/></svg>Sorriso Norte</div>
+   <div class="links"><a href="#tratamentos">Tratamentos</a><a href="#resultados">Resultados</a><a href="#convenios">Convênios</a><a href="#onde">Onde estamos</a></div></nav>
+  <div class="hgrid">
+   <div>
+    <h1>Seu dentista em Santana, com horário à noite e no sábado</h1>
+    <p>Avaliação sem pressa, orçamento por escrito antes de começar e lembrete do retorno pelo WhatsApp.</p>
+    <a class="btn p" href="#agenda">Ver horários livres</a> <a class="btn s" href="#tratamentos">Tratamentos</a>
+    <div class="trust"><div><b>Até 20h</b>terça e quinta</div><div><b>Sábado</b>das 8h às 13h</div><div><b>Pix ou 10x</b>no cartão</div></div>
+   </div>
+   <div class="scene" id="agenda">
+    <svg viewBox="0 0 560 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+     <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9cffd"/></linearGradient></defs>
+     <circle cx="350" cy="210" r="190" fill="#14b88f" opacity=".16"/>
+     <circle cx="350" cy="210" r="140" fill="#14b88f" opacity=".2"/>
+     <path d="M276 70c-48 0-72 40-72 88 0 62 30 82 40 128 8 40 16 58 32 58 24 0 22-74 74-74s50 74 74 74c16 0 24-18 32-58 10-46 40-66 40-128 0-48-24-88-72-88-32 0-42 16-74 16s-42-16-74-16z" fill="url(#tg)" stroke="#1d1340" stroke-width="5"/>
+     <path d="M246 120c-14 14-18 34-16 54" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+     <g fill="#ff7a59"><path d="M470 70l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path d="M205 52l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" opacity=".8"/></g>
+     <circle cx="318" cy="170" r="9" fill="#1d1340"/><circle cx="384" cy="170" r="9" fill="#1d1340"/>
+     <path d="M326 200q25 22 50 0" fill="none" stroke="#1d1340" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div class="slots">
+     <h3>Próximos horários livres</h3>
+     <div class="days" id="days"></div>
+     <div class="times" id="times"></div>
+     <div class="conf" id="conf" aria-live="polite"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band sec" id="tratamentos"><div class="wrap">
+ <h2>Tratamentos</h2>
+ <p class="lead">Valores de partida de exemplo. O preço final sai na avaliação, por escrito.</p>
+ <div class="trat" id="trat"></div>
+</div></section>
+
+<section class="band sec" id="resultados" style="background:var(--lil)"><div class="wrap ba">
+ <div>
+  <h2>Arraste e veja a diferença</h2>
+  <p class="lead">Aqui entram fotos reais de antes e depois dos pacientes, com autorização. No modelo usamos uma ilustração.</p>
+  <div class="conv"><span>Clareamento</span><span>Lentes</span><span>Restauração</span></div>
+ </div>
+ <div>
+  <div class="cmp" id="cmp">
+   <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="#3a2a6e"/><path d="M40 120q160 110 320 0q-160 40-320 0z" fill="#b5475a"/><g fill="#e0c98f" stroke="#8a7440" stroke-width="2" id="teeth"></g></svg>
+   <svg class="after" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="250" fill="#3a2a6e"/><path d="M40 120q160 110 320 0q-160 40-320 0z" fill="#d45c70"/><g fill="#ffffff" stroke="#c9c0ea" stroke-width="2" id="teeth2"></g></svg>
+   <div class="bar"></div><span class="tag" style="left:12px">Antes</span><span class="tag" style="right:12px">Depois</span>
+  </div>
+  <input type="range" id="rng" min="0" max="100" value="50" aria-label="Comparar antes e depois">
+ </div>
+</div></section>
+
+<section class="band sec" id="convenios"><div class="wrap">
+ <h2>Convênios e pagamento</h2>
+ <p class="lead">Lista de exemplo: cada clínica coloca os planos que aceita de verdade.</p>
+ <div class="conv"><span>Particular</span><span>Pix</span><span>Cartão em até 10x</span><span>Plano odontológico A</span><span>Plano odontológico B</span></div>
+</div></section>
+
+<section class="band sec faq" style="padding-top:0"><div class="wrap">
+ <h2 style="margin-bottom:14px">Perguntas frequentes</h2>
+ <details open><summary>A primeira consulta é paga?</summary><p>A avaliação tem um valor fixo, descontado se você fizer o tratamento aqui.</p></details>
+ <details><summary>Atendem urgência?</summary><p>Sim, em horário de funcionamento. Mande mensagem no WhatsApp e encaixamos no mesmo dia quando possível.</p></details>
+ <details><summary>Posso remarcar pelo WhatsApp?</summary><p>Pode. O atendimento automático mostra os horários livres e confirma na hora, 24 horas por dia.</p></details>
+</div></section>
+
+<section class="band sec" id="onde" style="padding-top:0"><div class="wrap">
+ <h2 style="margin-bottom:20px">Onde estamos</h2>
+ <div class="info">
+  <div><h3>Endereço</h3>Rua de Exemplo, 456, sala 12<br>Santana, Zona Norte, São Paulo<br>5 min do metrô</div>
+  <div><h3>Horário</h3><table class="hours"><tr><td>Seg, qua e sex</td><td>9h às 18h</td></tr><tr><td>Ter e qui</td><td>9h às 20h</td></tr><tr><td>Sábado</td><td>8h às 13h</td></tr></table></div>
+  <div><h3>Contato</h3>WhatsApp (11) 90000-0000<br>Telefone (11) 2000-0000</div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div><div class="logo">Sorriso Norte</div><div style="font-size:14px;opacity:.8">Site e atendimento automático: Lopes Studio · (11) 91096-8937</div></div>
+ <a class="btn p" href="#agenda">Agendar avaliação</a>
+</div></footer>
+<a class="btn p float" href="#agenda">WhatsApp</a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ic={limpeza:'<circle cx="22" cy="22" r="20" fill="#14b88f" opacity=".18"/><path d="M12 30l14-14m-3-3l6 6" stroke="#14b88f" stroke-width="4" stroke-linecap="round"/>',clareamento:'<circle cx="22" cy="22" r="20" fill="#ff7a59" opacity=".18"/><path d="M22 9l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#ff7a59"/>',aparelho:'<circle cx="22" cy="22" r="20" fill="#7a5cff" opacity=".18"/><path d="M9 22h26" stroke="#7a5cff" stroke-width="3"/><g fill="#7a5cff"><rect x="12" y="18" width="6" height="8" rx="1"/><rect x="26" y="18" width="6" height="8" rx="1"/></g>',implante:'<circle cx="22" cy="22" r="20" fill="#14b88f" opacity=".18"/><path d="M16 12h12v8H16zM18 20h8l-2 14h-4z" fill="#14b88f"/>',canal:'<circle cx="22" cy="22" r="20" fill="#7a5cff" opacity=".18"/><path d="M15 12c0 12 4 12 4 22M29 12c0 12-4 12-4 22" stroke="#7a5cff" stroke-width="3" fill="none"/>',kids:'<circle cx="22" cy="22" r="20" fill="#ff7a59" opacity=".18"/><circle cx="22" cy="22" r="9" fill="#ff7a59"/><circle cx="19" cy="20" r="1.6" fill="#fff"/><circle cx="25" cy="20" r="1.6" fill="#fff"/>'};
+const trat=[["limpeza","Limpeza e prevenção","Profilaxia, flúor e avaliação completa.",150],["clareamento","Clareamento","No consultório ou com moldeira para usar em casa.",690],["aparelho","Aparelho e alinhadores","Fixo, estético ou transparente, com plano mensal.",180],["implante","Implantes","Planejamento com raio-x e orçamento por etapas.",2800],["canal","Tratamento de canal","Com anestesia e acompanhamento até a coroa.",650],["kids","Odontopediatria","Primeira consulta pensada para a criança perder o medo.",150]];
+$("trat").innerHTML=trat.map(t=>`<div class="tc"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[t[0]]}</svg><h3>${t[1]}</h3><p>${t[2]}</p><div class="pr">a partir de R$ ${t[3].toLocaleString("pt-BR")}${t[0]=="aparelho"?"/mês":""}</div></div>`).join("");
+const days=[["Hoje","qui"],["Amanhã","sex"],["Sáb","8h–13h"],["Ter","até 20h"]];
+const hrs=[["09:00","10:30","14:00","16:30","18:00","19:30"],["08:30","11:00","13:30","15:00","16:00","17:30"],["08:00","09:00","10:00","11:00","12:00","12:30"],["09:30","13:00","15:30","18:00","19:00","19:30"]];
+const busy=[[1,3],[0,4],[2],[1,5]];
+let d=0,t=null;
+const render=()=>{
+ $("days").innerHTML=days.map((x,i)=>`<button type="button" aria-pressed="${i==d}" data-d="${i}">${x[0]}<br><small>${x[1]}</small></button>`).join("");
+ $("times").innerHTML=hrs[d].map((h,i)=>`<button type="button" data-t="${i}" aria-pressed="${t===i}" ${busy[d].includes(i)?"disabled":""}>${h}</button>`).join("");
+ $("conf").textContent=t===null?"Toque num horário para reservar":`Reservado ${days[d][0].toLowerCase()} às ${hrs[d][t]}. Confirmação chega no WhatsApp.`;
+};
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;d=+b.dataset.d;t=null;render()});
+$("times").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;t=+b.dataset.t;render()});
+render();
+const tooth=(g)=>{let s="";for(let i=0;i<8;i++){const x=72+i*33;s+=`<rect x="${x}" y="100" width="29" height="${i==0||i==7?30:38}" rx="8"/>`}return s};
+$("teeth").innerHTML=tooth();$("teeth2").innerHTML=tooth();
+const cmp=$("cmp");$("rng").addEventListener("input",e=>cmp.style.setProperty("--x",e.target.value+"%"));
+}
+</script>
+</body>
+</html>

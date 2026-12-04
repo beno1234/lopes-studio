@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bigode e Banho · Modelo de site para pet shop | Lopes Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighbourhood grooming salon, cheerful
+   IDEA the salon's paper loyalty card and price board, made digital
+   PICTURE a big illustrated dog in a tub of bubbles with a speech bubble
+   COLOUR sunflower ground, near-black ink, tomato accent, sky-blue bubbles
+   TYPE Baloo 2 + Nunito
+   LAYOUT laptop: title left, tub scene right in a yellow band; phone: title, scene, buttons */
+:root{color-scheme:light dark;--sun:#ffd23f;--bg:light-dark(#fffaf0,#16130c);--card:light-dark(#ffffff,#221d12);--ink:light-dark(#1b1a17,#fbf4e2);--mute:light-dark(#5d574b,#c9bfa6);--tom:#ff5a36;--sky:#5cc8f7;--line:light-dark(#ece2c8,#3a3220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.demo{background:#1b1a17;color:#fff6d8;font-size:13px;text-align:center;padding:7px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px}
+.logo{font:800 26px "Baloo 2",sans-serif;color:#1b1a17;display:flex;align-items:center;gap:8px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}nav .links a{color:#1b1a17;text-decoration:none;font-weight:800;font-size:15px}
+@media(max-width:600px){nav .links{display:none}}
+.hero{background:var(--sun);color:#1b1a17;padding-top:0}
+.hgrid{display:grid;gap:28px;align-items:center}
+@media(min-width:860px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+.hero h1{font-size:clamp(44px,6.4vw,78px)}
+.hero p{font-size:19px;max-width:30em;margin:16px 0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--tom);color:#fff}.btn.s{background:#1b1a17;color:#fff}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-weight:800;font-size:15px}
+.chips span{background:#fff6d1;border:2px solid #1b1a17;border-radius:999px;padding:4px 12px}
+.fig{position:relative;aspect-ratio:1.1/1;max-height:540px;width:100%}
+.fig svg{width:100%;height:100%}
+.bub{animation:up 4s ease-in infinite}
+@keyframes up{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-70px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+.sec h2{font-size:clamp(32px,4vw,48px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 26px;max-width:38em}
+.prices{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.pc{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+.pc h3{font-size:26px}.pc .sz{color:var(--mute);font-size:15px}
+.pc ul{list-style:none;padding:0;margin:14px 0 0}.pc li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
+.pc b{white-space:nowrap}
+.two{display:grid;gap:24px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px}
+label{display:block;font-weight:800;font-size:15px;margin:12px 0 6px}
+select,input{width:100%;font:16px Nunito,sans-serif;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;margin-top:14px}.chk input{width:22px;height:22px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 12px;font-weight:800}
+.total b{font:800 34px "Baloo 2",sans-serif;color:var(--tom)}
+.wa{background:light-dark(#e7f8ea,#16281a);border-radius:18px;padding:16px;margin-top:14px}
+.wa .msg{background:light-dark(#d4f6c9,#1f4a25);border-radius:14px 14px 4px 14px;padding:12px 14px;margin-left:auto;max-width:92%;white-space:pre-wrap;font-size:15px}
+.wa small{display:block;color:var(--mute);margin-top:8px;font-size:13px}
+.card{background:var(--tom);color:#fff;border-radius:22px;padding:22px}
+.card h3{font-size:28px}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+.st{aspect-ratio:1;border-radius:50%;border:3px dashed #ffe1d8;display:grid;place-items:center;background:transparent;color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer}
+.st.on{background:#fff;border-style:solid;border-color:#fff;color:var(--tom)}
+.st.free{border-color:var(--sun);color:var(--sun)}.st.free.on{background:var(--sun);color:#1b1a17}
+.rev{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.rev blockquote{margin:0;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.rev cite{display:block;margin-top:10px;color:var(--mute);font-style:normal;font-size:15px}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.info div{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px}
+.info h3{font-size:22px;margin-bottom:6px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:3px 0}.hours td:last-child{text-align:right;white-space:nowrap}
+footer{background:#1b1a17;color:#fff6d8}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<div class="demo"><a href="index.html" style="color:inherit;font-weight:700">← Lopes Studio</a> · Modelo de demonstração · nome, preços e avaliações são exemplos</div>
+
+<header class="hero band">
+ <div class="wrap">
+  <nav><div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g fill="#1b1a17"><circle cx="15" cy="19" r="7"/><circle cx="6" cy="11" r="3.4"/><circle cx="12" cy="6" r="3.4"/><circle cx="19" cy="6" r="3.4"/><circle cx="25" cy="11" r="3.4"/></g></svg>Bigode &amp; Banho</div>
+   <div class="links"><a href="#precos">Preços</a><a href="#agendar">Agendar</a><a href="#fidelidade">Fidelidade</a><a href="#onde">Onde estamos</a></div></nav>
+  <div class="hgrid">
+   <div>
+    <h1>Banho e tosa sem gaiola, com leva e traz no bairro</h1>
+    <p>Seu pet fica num espaço aberto, com tosador fixo e fotos no WhatsApp durante o banho. Abrimos também aos domingos.</p>
+    <a class="btn p" href="#agendar">Agendar banho</a> <a class="btn s" href="#precos">Ver preços</a>
+    <div class="chips"><span>Sem gaiola</span><span>Fotos no WhatsApp</span><span>Aberto domingo</span></div>
+   </div>
+   <div class="fig" aria-label="Ilustração de um cachorro feliz numa banheira cheia de espuma">
+    <svg viewBox="0 0 520 470" role="img">
+     <circle cx="300" cy="230" r="200" fill="#ffe17a"/>
+     <g fill="#fff" stroke="#1b1a17" stroke-width="4">
+      <path d="M318 46h170a22 22 0 0 1 22 22v56a22 22 0 0 1-22 22h-96l-34 28 6-28h-46a22 22 0 0 1-22-22V68a22 22 0 0 1 22-22z"/>
+     </g>
+     <text x="403" y="92" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="25" fill="#1b1a17">Volto</text>
+     <text x="403" y="122" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="25" fill="#ff5a36">cheirosinho!</text>
+     <!-- dog -->
+     <g stroke="#1b1a17" stroke-width="5" stroke-linejoin="round">
+      <path d="M150 300c-10-90 40-150 115-150s125 60 115 150z" fill="#f2a65a"/>
+      <path d="M168 190c-40-6-62 40-48 92 22-6 40-40 48-92z" fill="#8a4b22"/>
+      <path d="M362 190c40-6 62 40 48 92-22-6-40-40-48-92z" fill="#8a4b22"/>
+      <ellipse cx="265" cy="262" rx="62" ry="44" fill="#fff4e4"/>
+     </g>
+     <circle cx="226" cy="222" r="10" fill="#1b1a17"/><circle cx="304" cy="222" r="10" fill="#1b1a17"/>
+     <circle cx="229" cy="218" r="3" fill="#fff"/><circle cx="307" cy="218" r="3" fill="#fff"/>
+     <ellipse cx="265" cy="248" rx="18" ry="12" fill="#1b1a17"/>
+     <path d="M240 272q25 26 50 0" fill="none" stroke="#1b1a17" stroke-width="5" stroke-linecap="round"/>
+     <path d="M258 286q7 22 14 0" fill="#ff5a36" stroke="#1b1a17" stroke-width="4"/>
+     <!-- foam on head -->
+     <g fill="#fff" stroke="#1b1a17" stroke-width="4"><circle cx="230" cy="158" r="20"/><circle cx="262" cy="146" r="25"/><circle cx="296" cy="158" r="19"/></g>
+     <!-- tub -->
+     <g stroke="#1b1a17" stroke-width="5">
+      <path d="M70 300h400v30c0 70-55 110-125 110H195C125 440 70 400 70 330z" fill="#5cc8f7"/>
+      <rect x="58" y="290" width="424" height="24" rx="12" fill="#fff"/>
+      <path d="M130 440l-12 26M410 440l12 26" stroke-linecap="round"/>
+     </g>
+     <path d="M110 340c30 20 70 22 90 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+     <g fill="#fff" stroke="#1b1a17" stroke-width="4">
+      <circle cx="100" cy="290" r="22"/><circle cx="138" cy="280" r="26"/><circle cx="178" cy="292" r="18"/><circle cx="360" cy="288" r="22"/><circle cx="400" cy="278" r="27"/><circle cx="440" cy="292" r="20"/>
+     </g>
+     <g fill="none" stroke="#1b1a17" stroke-width="3">
+      <circle class="bub" cx="120" cy="230" r="12"/><circle class="bub" style="animation-delay:1.3s" cx="430" cy="226" r="9"/><circle class="bub" style="animation-delay:2.4s" cx="160" cy="200" r="7"/><circle class="bub" style="animation-delay:.6s" cx="400" cy="200" r="13"/>
+     </g>
+    </svg>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band sec" id="precos"><div class="wrap">
+ <h2>Preço por porte, sem surpresa</h2>
+ <p class="lead">Valores de partida. Pelo com nós ou pet muito agitado pode levar mais tempo, e a gente avisa antes de começar.</p>
+ <div class="prices" id="prices"></div>
+</div></section>
+
+<section class="band sec" id="agendar" style="background:light-dark(#fff1c2,#1e1a0e)"><div class="wrap two">
+ <div class="panel">
+  <h2>Agende em 30 segundos</h2>
+  <p class="lead" style="margin-bottom:6px">Escolha o serviço e a mensagem já vai pronta para o nosso WhatsApp.</p>
+  <div class="row">
+   <div><label for="porte">Porte</label><select id="porte"><option value="0">Pequeno (até 10 kg)</option><option value="1">Médio (10 a 25 kg)</option><option value="2">Grande (acima de 25 kg)</option></select></div>
+   <div><label for="serv">Serviço</label><select id="serv"><option value="0">Banho</option><option value="1">Banho + tosa higiênica</option><option value="2">Banho + tosa completa</option></select></div>
+  </div>
+  <div class="row">
+   <div><label for="nome">Nome do pet</label><input id="nome" value="Thor"></div>
+   <div><label for="dia">Dia</label><select id="dia"><option>Sábado</option><option>Domingo</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="leva" checked> Leva e traz (+ R$ 15, até 3 km)</label>
+  <div class="total"><span>Total estimado</span><b id="tot">R$ 0</b></div>
+  <button class="btn p" id="go" type="button">Gerar mensagem de agendamento</button>
+ </div>
+ <div class="panel">
+  <h3 style="font-size:26px">Como chega para o pet shop</h3>
+  <p class="lead" style="margin:6px 0 0">O atendimento automático responde na hora, confirma o horário e manda lembrete um dia antes.</p>
+  <div class="wa" aria-live="polite"><div class="msg" id="msg"></div><small>Prévia: neste modelo a mensagem não é enviada.</small></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="fidelidade"><div class="wrap two">
+ <div class="card">
+  <h3>Cartão fidelidade: o 10º banho é por nossa conta</h3>
+  <p style="margin:8px 0 0">Toque nos selos para ver como funciona. O cartão fica salvo no WhatsApp do cliente, sem papel para perder.</p>
+  <div class="stamps" id="stamps"></div>
+  <div id="falta" style="font-weight:800"></div>
+ </div>
+ <div>
+  <h2>Quem já trouxe o pet</h2>
+  <p class="lead">Exemplos de avaliações, para mostrar onde elas aparecem no site.</p>
+  <div class="rev">
+   <blockquote>“Mandaram foto da Mel no meio do banho. Voltou cheirosa e calma.”<cite>Cliente de exemplo · Shih-tzu</cite></blockquote>
+   <blockquote>“O leva e traz salvou meu sábado. Pontuais na ida e na volta.”<cite>Cliente de exemplo · Golden</cite></blockquote>
+  </div>
+ </div>
+</div></section>
+
+<section class="band sec" id="onde" style="padding-top:0"><div class="wrap">
+ <h2 style="margin-bottom:20px">Onde estamos</h2>
+ <div class="info">
+  <div><h3>Endereço</h3>Rua de Exemplo, 123<br>Zona Leste, São Paulo</div>
+  <div><h3>Horário</h3><table class="hours"><tr><td>Terça a sexta</td><td>9h às 18h</td></tr><tr><td>Sábado</td><td>8h às 17h</td></tr><tr><td>Domingo</td><td>9h às 13h</td></tr><tr><td>Segunda</td><td>Fechado</td></tr></table></div>
+  <div><h3>Contato</h3>WhatsApp (11) 90000-0000<br>Pagamento: Pix, cartão e dinheiro</div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div><div class="logo" style="color:#fff6d8">Bigode &amp; Banho</div><div style="font-size:14px;opacity:.8">Site e atendimento automático: Lopes Studio · (11) 91096-8937</div></div>
+ <a class="btn p" href="#agendar">Agendar agora</a>
+</div></footer>
+<a class="btn p float" href="#agendar">WhatsApp</a>
+
+<script>
+{
+const tabela=[["Banho",[45,60,85]],["Banho + tosa higiênica",[60,80,110]],["Banho + tosa completa",[80,105,145]]];
+const portes=[["Pequeno","até 10 kg"],["Médio","10 a 25 kg"],["Grande","acima de 25 kg"]];
+const brl=v=>"R$ "+v.toLocaleString("pt-BR");
+document.getElementById("prices").innerHTML=portes.map((p,i)=>`<div class="pc"><h3>${p[0]}</h3><div class="sz">${p[1]}</div><ul>${tabela.map(t=>`<li><span>${t[0]}</span><b>${brl(t[1][i])}</b></li>`).join("")}</ul></div>`).join("");
+const $=id=>document.getElementById(id);
+const calc=()=>{const v=tabela[+$("serv").value][1][+$("porte").value]+($("leva").checked?15:0);$("tot").textContent=brl(v);return v};
+const msg=()=>{const v=calc();const n=$("nome").value.trim()||"meu pet";$("msg").textContent=`Oi! Quero agendar ${tabela[+$("serv").value][0].toLowerCase()} para o ${n} (porte ${portes[+$("porte").value][0].toLowerCase()}) no ${$("dia").value.toLowerCase()}.${$("leva").checked?" Preciso do leva e traz.":""}\nValor estimado: ${brl(v)}`};
+["porte","serv","dia","leva","nome"].forEach(id=>$(id).addEventListener("input",msg));
+$("go").addEventListener("click",()=>{msg();$("msg").animate([{transform:"scale(.96)"},{transform:"scale(1)"}],{duration:200})});
+msg();
+let n=6;const st=$("stamps");
+const draw=()=>{st.innerHTML=Array.from({length:10},(_,i)=>`<button type="button" class="st${i==9?" free":""}${i<n?" on":""}" data-i="${i}" aria-label="Selo ${i+1}">${i==9?"Grátis":i+1}</button>`).join("");$("falta").textContent=n>=10?"Banho grátis liberado!":`Faltam ${10-n} banhos para o grátis`};
+st.addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;const i=+b.dataset.i;n=i<n?i:i+1;draw()});
+draw();
+}
+</script>
+</body>
+</html>
