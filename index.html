@@ -128,6 +128,13 @@ details p{color:var(--muted);margin-top:12px;max-width:70ch}
 .final{background:var(--deep);color:#fff;border-radius:40px 40px 0 0;text-align:center}
 .final p{color:#CFE5DE;margin:18px auto 32px;max-width:46ch;font-size:19px}
 .alt-mail{margin-top:18px;font-size:15px;opacity:.85}.alt-mail a,footer a{text-decoration:underline;text-underline-offset:3px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin:22px auto 0;text-align:left}
+.contact label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;color:#fff}
+.contact label span{font-weight:400;opacity:.7}
+.contact input,.contact select,.contact textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:14px;border:1px solid #2E6058;background:#fff;color:var(--ink)}
+.contact .full{grid-column:1/-1}.contact button{justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:600}
+.contact .hp{position:absolute;left:-9999px;width:1px;height:1px}
+@media (max-width:640px){.contact{grid-template-columns:1fr}}
 footer{background:var(--deep);color:#9FC2B8;text-align:center;padding:0 0 40px;font-size:14px}
 
 .wa-float{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:9}
@@ -259,7 +266,27 @@ footer{background:var(--deep);color:#9FC2B8;text-align:center;padding:0 0 40px;f
     <h2>Seu próximo cliente pode estar mandando mensagem agora.</h2>
     <p>Fale com a gente e receba uma proposta para o seu negócio em até 24 horas.</p>
     <a class="btn sun" href="https://wa.me/5511910968937?text=Oi!%20Quero%20uma%20proposta" target="_blank" rel="noopener">Receber minha proposta</a>
-    <p class="alt-mail">Prefere e-mail? Escreva para <a href="mailto:lopesstudio.sp@gmail.com?subject=Quero%20uma%20proposta">lopesstudio.sp@gmail.com</a></p>
+    <p class="alt-mail">Prefere não chamar no WhatsApp? Deixe seus dados abaixo que eu te respondo.</p>
+    <form class="contact" id="contato" action="https://formsubmit.co/lopesstudio.sp@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Novo pedido de proposta pelo site">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://lopes-studio-livid.vercel.app/obrigado.html">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Seu nome<input type="text" name="nome" required autocomplete="name"></label>
+      <label>WhatsApp<input type="tel" name="whatsapp" required autocomplete="tel" placeholder="(11) 90000-0000"></label>
+      <label>E-mail <span>(opcional)</span><input type="email" name="email" autocomplete="email"></label>
+      <label>Tipo de negócio
+        <select name="negocio" required>
+          <option value="">Escolha</option>
+          <option>Clínica odontológica</option><option>Pet shop</option><option>Estética / salão</option>
+          <option>Advocacia / contabilidade</option><option>Outro</option>
+        </select>
+      </label>
+      <label class="full">O que você precisa?<textarea name="mensagem" rows="4" placeholder="Ex.: quero um site com agendamento e o atendente no WhatsApp"></textarea></label>
+      <button class="btn sun full" type="submit">Enviar pedido</button>
+    </form>
+    <p class="alt-mail">Ou escreva direto para <a href="mailto:lopesstudio.sp@gmail.com?subject=Quero%20uma%20proposta">lopesstudio.sp@gmail.com</a></p>
   </div>
 </section>
 </main>
