@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Studio Lumi Estética · Modelo de site para clínica de estética | Lopes Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a small, calm aesthetics studio in Santo Amaro
+   IDEA "qual é o seu objetivo?" — pick a goal, get suggested treatments and free slots
+   PICTURE line-art face profile with leaves, a live recommendation card overlapping it
+   COLOUR warm nude ground, cocoa ink, sage for action, rose for one highlight
+   TYPE Fraunces 600 + Manrope
+   LAYOUT laptop: title and goal picker left, face scene right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf7,#1a1210);--nude:light-dark(#f6e9e2,#261a17);--card:light-dark(#ffffff,#2d211d);--ink:light-dark(#3b2420,#f6ebe6);--mute:light-dark(#7a5f58,#c9b3ab);--sage:#6f9a7e;--saged:light-dark(#3f6b50,#9dd0ae);--rose:#d9826f;--line:light-dark(#ecd9cf,#43322c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:7px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px}
+.logo{font-family:Fraunces,serif;font-weight:600;font-size:23px;display:flex;align-items:center;gap:8px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}nav .links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.hero{background:var(--nude);padding-top:0}
+.hgrid{display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,5.2vw,64px)}
+.hero p{font-size:18px;color:var(--mute);max-width:30em;margin:16px 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--sage);color:#fff}.btn.s{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.goals button,.times button{font:700 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer;min-height:42px;padding:0 16px}
+.goals button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.glabel{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-top:22px}
+.scene{position:relative;min-height:0}
+.scene svg{position:absolute;inset:0 0 auto 0;width:100%;height:66%}
+@media(min-width:601px){.scene{min-height:600px}}
+.rec{position:absolute;right:2%;bottom:4%;width:min(340px,78%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 14px 30px rgba(59,36,32,.14)}
+.rec h3{font-size:19px;margin-bottom:4px}
+.rec ul{margin:8px 0 12px;padding-left:18px;font-size:15px}.rec li{margin:2px 0}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.times button{border-radius:10px;padding:0}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.conf{margin-top:10px;font-size:14px;color:var(--saged);font-weight:700;min-height:22px}
+@media(max-width:600px){nav .links{display:none}.scene{min-height:0}.scene svg{position:relative;height:220px;inset:auto}.rec{position:relative;right:auto;bottom:auto;width:100%;margin-top:-26px}}
+.sec h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 26px;max-width:40em}
+.trat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tc{border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card)}
+.tc svg{width:44px;height:44px}
+.tc h3{font-size:21px;margin:12px 0 6px}.tc p{margin:0;color:var(--mute);font-size:15px}
+.tc .pr{margin-top:12px;font-weight:800}
+.pk{display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.pk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.calc label{font-weight:700;display:block;margin-bottom:6px}
+.calc select{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Manrope,sans-serif;padding:0 12px}
+input[type=range]{width:100%;accent-color:var(--sage);height:32px}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;text-align:center}
+.out div{background:var(--nude);border-radius:14px;padding:12px 6px}.out b{display:block;font-size:clamp(18px,2.4vw,24px)}.out small{color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;background:var(--card)}
+.quote{border-left:4px solid var(--rose);padding:4px 0 4px 18px;margin:0 0 18px;font-family:Fraunces,serif;font-size:21px}
+.quote small{display:block;font-family:Manrope,sans-serif;font-size:14px;color:var(--mute);margin-top:6px}
+.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font-weight:700;cursor:pointer;font-size:17px}.faq p{color:var(--mute);margin:8px 0 0}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.info div{border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--card)}
+.info h3{font-size:20px;margin-bottom:6px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:3px 0}.hours td:last-child{text-align:right;white-space:nowrap}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+</style>
+</head>
+<body>
+
+<div class="demo"><a href="index.html" style="color:inherit;font-weight:700">← Lopes Studio</a> · Modelo de demonstração · nome, preços e horários são exemplos</div>
+
+<header class="hero band">
+ <div class="wrap">
+  <nav><div class="logo"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c8 8 8 24 0 32C12 28 12 12 20 4z" fill="#6f9a7e"/><path d="M20 36C10 34 4 26 4 18c8 0 14 6 16 18zM20 36c10-2 16-10 16-18-8 0-14 6-16 18z" fill="#d9826f" opacity=".7"/></svg>Studio Lumi</div>
+   <div class="links"><a href="#tratamentos">Tratamentos</a><a href="#pacotes">Pacotes</a><a href="#depoimentos">Clientes</a><a href="#onde">Onde estamos</a></div></nav>
+  <div class="hgrid">
+   <div>
+    <h1>Estética facial e corporal em Santo Amaro, com hora marcada de verdade</h1>
+    <p>Avaliação antes de qualquer procedimento, protocolo pensado para você e lembrete da próxima sessão pelo WhatsApp.</p>
+    <a class="btn p" href="#objetivo">Montar meu protocolo</a> <a class="btn s" href="#tratamentos">Ver tratamentos</a>
+    <div class="glabel" id="objetivo">Qual é o seu objetivo hoje?</div>
+    <div class="goals" id="goals"></div>
+   </div>
+   <div class="scene">
+    <svg viewBox="0 0 560 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+     <circle cx="300" cy="220" r="200" fill="#d9826f" opacity=".14"/>
+     <circle cx="300" cy="220" r="145" fill="#6f9a7e" opacity=".14"/>
+     <path d="M330 60c-70 0-120 52-120 120 0 22 6 40 2 56-6 18-26 26-22 40 4 10 20 8 22 18 2 12-8 20 0 30 8 8 22 2 26 14 6 18 4 40 30 56 30 18 70 10 96-6" fill="none" stroke="#3b2420" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M330 60c60 0 110 44 116 110 4 50-14 92-36 128" fill="none" stroke="#3b2420" stroke-width="5" stroke-linecap="round"/>
+     <path d="M262 196q18-10 34 0" fill="none" stroke="#3b2420" stroke-width="5" stroke-linecap="round"/>
+     <path d="M232 300q14 6 26 0" fill="none" stroke="#d9826f" stroke-width="6" stroke-linecap="round"/>
+     <g fill="#6f9a7e"><path d="M450 90c30 10 44 40 36 70-30-6-46-36-36-70z"/><path d="M474 170c26 4 40 26 36 50-24-4-40-24-36-50z" opacity=".75"/><path d="M150 380c-28-4-46 16-46 40 26 2 44-14 46-40z" opacity=".75"/></g>
+     <g fill="#d9826f"><path d="M180 80l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/><path d="M500 300l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" opacity=".8"/></g>
+    </svg>
+    <div class="rec" aria-live="polite">
+     <h3 id="rt">Escolha um objetivo ao lado</h3>
+     <div id="rd" style="font-size:15px;color:var(--mute)">Mostramos os tratamentos indicados e os próximos horários livres para avaliação.</div>
+     <ul id="rl" hidden></ul>
+     <div class="times" id="times" hidden></div>
+     <div class="conf" id="conf"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band sec" id="tratamentos"><div class="wrap">
+ <h2>Tratamentos</h2>
+ <p class="lead">Valores de partida de exemplo. A indicação e o preço final saem na avaliação, sem compromisso de fechar pacote.</p>
+ <div class="trat" id="trat"></div>
+</div></section>
+
+<section class="band sec" id="pacotes" style="background:var(--nude)"><div class="wrap pk">
+ <div>
+  <h2>Sessão avulsa ou pacote?</h2>
+  <p class="lead">Escolha o tratamento e quantas sessões a avaliação indicou. A conta aparece na hora, sem surpresa no fim.</p>
+  <div class="chips"><span>Pix com 5% off</span><span>Cartão em até 6x</span><span>Pacote transferível</span></div>
+ </div>
+ <div class="calc">
+  <label for="sel">Tratamento</label>
+  <select id="sel"></select>
+  <label for="ses" style="margin-top:16px">Sessões: <span id="sn">5</span></label>
+  <input type="range" id="ses" min="1" max="10" value="5">
+  <div class="out"><div><small>Avulso</small><b id="o1">–</b></div><div><small>No pacote</small><b id="o2">–</b></div><div><small>Você economiza</small><b id="o3" style="color:var(--saged)">–</b></div></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="depoimentos"><div class="wrap">
+ <h2 style="margin-bottom:18px">O que as clientes dizem</h2>
+ <p class="lead">Aqui entram avaliações reais do Google, com nome e autorização. No modelo, os textos são ilustrativos.</p>
+ <div class="info">
+  <div><p class="quote">“Explicaram tudo antes, sem empurrar pacote.”<small>Cliente de limpeza de pele · exemplo</small></p></div>
+  <div><p class="quote">“Marquei pelo WhatsApp às 23h e já recebi a confirmação.”<small>Cliente de drenagem · exemplo</small></p></div>
+  <div><p class="quote">“Ambiente calmo e sempre no horário.”<small>Cliente de massagem · exemplo</small></p></div>
+ </div>
+</div></section>
+
+<section class="band sec faq" style="padding-top:0"><div class="wrap">
+ <h2 style="margin-bottom:14px">Perguntas frequentes</h2>
+ <details open><summary>Preciso fazer avaliação antes?</summary><p>Sim. É rápida, sem custo para quem fecha o tratamento, e serve para indicar o que faz sentido para a sua pele e o seu objetivo.</p></details>
+ <details><summary>Em quanto tempo vejo resultado?</summary><p>Depende do tratamento e de cada pessoa. Na avaliação explicamos o número de sessões indicado e o que esperar, sem promessas milagrosas.</p></details>
+ <details><summary>Posso remarcar pelo WhatsApp?</summary><p>Pode. O atendimento automático mostra os horários livres e confirma na hora, 24 horas por dia.</p></details>
+</div></section>
+
+<section class="band sec" id="onde" style="padding-top:0"><div class="wrap">
+ <h2 style="margin-bottom:20px">Onde estamos</h2>
+ <div class="info">
+  <div><h3>Endereço</h3>Rua de Exemplo, 321, sala 8<br>Santo Amaro, Zona Sul, São Paulo<br>Perto do Largo Treze</div>
+  <div><h3>Horário</h3><table class="hours"><tr><td>Ter a sex</td><td>10h às 20h</td></tr><tr><td>Sábado</td><td>9h às 16h</td></tr><tr><td>Dom e seg</td><td>fechado</td></tr></table></div>
+  <div><h3>Contato</h3>WhatsApp (11) 90000-0000<br>Instagram @studiolumi.exemplo</div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div><div class="logo">Studio Lumi</div><div style="font-size:14px;opacity:.8">Site e atendimento automático: Lopes Studio · (11) 91096-8937</div></div>
+ <a class="btn p" href="#objetivo">Agendar avaliação</a>
+</div></footer>
+<a class="btn p float" href="#objetivo">WhatsApp</a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ic={pele:'<circle cx="22" cy="22" r="20" fill="#6f9a7e" opacity=".2"/><circle cx="22" cy="22" r="9" fill="none" stroke="#6f9a7e" stroke-width="3"/><circle cx="22" cy="22" r="3" fill="#6f9a7e"/>',peeling:'<circle cx="22" cy="22" r="20" fill="#d9826f" opacity=".2"/><path d="M22 9l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#d9826f"/>',dren:'<circle cx="22" cy="22" r="20" fill="#6f9a7e" opacity=".2"/><path d="M10 18q6-6 12 0t12 0M10 26q6-6 12 0t12 0" stroke="#6f9a7e" stroke-width="3" fill="none" stroke-linecap="round"/>',radio:'<circle cx="22" cy="22" r="20" fill="#d9826f" opacity=".2"/><path d="M14 30a11 11 0 0 1 16 0M17 25a6 6 0 0 1 10 0" stroke="#d9826f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="31" r="2.5" fill="#d9826f"/>',mass:'<circle cx="22" cy="22" r="20" fill="#6f9a7e" opacity=".2"/><path d="M12 28c4-8 16-8 20 0" stroke="#6f9a7e" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="22" cy="16" r="4" fill="#6f9a7e"/>',sobr:'<circle cx="22" cy="22" r="20" fill="#d9826f" opacity=".2"/><path d="M11 22q11-10 22 0" stroke="#d9826f" stroke-width="4" fill="none" stroke-linecap="round"/>'};
+const T={pele:["Limpeza de pele profunda","Extração, máscara calmante e protetor no final.",140,110],peeling:["Peeling","Renovação para manchas, marcas e textura.",190,150],dren:["Drenagem linfática","Sessões de 50 min, ótimas para inchaço e pós-treino.",120,90],radio:["Radiofrequência","Firmeza para rosto, pescoço ou abdômen.",180,140],mass:["Massagem relaxante","50 minutos para desligar a cabeça.",150,120],sobr:["Design de sobrancelhas","Com ou sem henna, no formato do seu rosto.",60,50]};
+$("trat").innerHTML=Object.entries(T).map(([k,t])=>`<div class="tc"><svg viewBox="0 0 44 44" aria-hidden="true">${ic[k]}</svg><h3>${t[0]}</h3><p>${t[1]}</p><div class="pr">a partir de R$ ${t[2]}</div></div>`).join("");
+const G=[["Manchas e textura",["peeling","pele"]],["Acne e oleosidade",["pele","peeling"]],["Firmeza e flacidez",["radio","dren"]],["Inchaço e retenção",["dren","mass"]],["Só relaxar",["mass","sobr"]]];
+const slots=["Ter 10:00","Ter 15:30","Qua 18:00","Qui 11:00","Sex 19:00","Sáb 09:30"];const busy=[1,4];
+let g=null,s=null;
+const render=()=>{
+ $("goals").innerHTML=G.map((x,i)=>`<button type="button" data-g="${i}" aria-pressed="${g===i}">${x[0]}</button>`).join("");
+ if(g===null)return;
+ $("rt").textContent="Indicado para: "+G[g][0].toLowerCase();
+ $("rd").textContent="Na avaliação confirmamos o que faz sentido para você:";
+ $("rl").hidden=false;$("rl").innerHTML=G[g][1].map(k=>`<li><b>${T[k][0]}</b>, a partir de R$ ${T[k][2]}</li>`).join("");
+ $("times").hidden=false;$("times").innerHTML=slots.map((h,i)=>`<button type="button" data-s="${i}" aria-pressed="${s===i}" ${busy.includes(i)?"disabled":""}>${h}</button>`).join("");
+ $("conf").textContent=s===null?"Toque num horário para a avaliação":`Avaliação reservada: ${slots[s]}. Confirmação chega no WhatsApp.`;
+};
+$("goals").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;g=+b.dataset.g;s=null;render()});
+$("times").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;s=+b.dataset.s;render()});
+render();
+const sel=$("sel");sel.innerHTML=["pele","peeling","dren","radio","mass"].map(k=>`<option value="${k}">${T[k][0]}</option>`).join("");sel.value="dren";
+const brl=v=>"R$ "+v.toLocaleString("pt-BR");
+const calc=()=>{const n=+$("ses").value,t=T[sel.value];$("sn").textContent=n;const a=t[2]*n,p=(n>=5?t[3]:t[2])*n;$("o1").textContent=brl(a);$("o2").textContent=brl(p);$("o3").textContent=n>=5?brl(a-p):"a partir de 5";};
+sel.addEventListener("change",calc);$("ses").addEventListener("input",calc);calc();
+}
+</script>
+</body>
+</html>

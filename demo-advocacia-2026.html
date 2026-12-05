@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Valença &amp; Ribeiro Advogados · Modelo de site para escritório de advocacia | Lopes Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Public+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighbourhood law office in Lapa, sober and clear (OAB-compliant: no fees, no promises)
+   IDEA "por onde começar?" — pick your situation, get the documents checklist and book the first conversation
+   PICTURE an illustrated case folder with a checklist sheet, the live checklist card overlapping it
+   COLOUR cream ground, navy ink, brass for one highlight, teal for action
+   TYPE Newsreader 600 + Public Sans
+   LAYOUT laptop: title and situation picker left, folder scene right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0f141c);--cream:light-dark(#f1ede2,#171e29);--card:light-dark(#ffffff,#1c2533);--ink:light-dark(#16233a,#eef1f6);--mute:light-dark(#56627a,#a9b4c7);--teal:#1f7a74;--teald:light-dark(#155c57,#6fd0c7);--brass:#b08a3e;--line:light-dark(#e3ddcd,#2c3748)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:7px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px}
+.logo{font-family:Newsreader,serif;font-weight:600;font-size:23px;display:flex;align-items:center;gap:10px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}nav .links a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.hero{background:var(--cream);padding-top:0}
+.hgrid{display:grid;gap:28px;align-items:center}
+@media(min-width:880px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hero h1{font-size:clamp(38px,5.2vw,62px)}
+.hero p{font-size:18px;color:var(--mute);max-width:31em;margin:16px 0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;font:700 16px "Public Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--teal);color:#fff}.btn.s{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(1px)}
+.glabel{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-top:22px}
+.sit{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sit button,.mode button,.times button{font:700 14px "Public Sans",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;min-height:42px;padding:0 14px}
+.sit button[aria-pressed=true],.mode button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scene{position:relative;min-height:0}
+.scene svg{position:absolute;inset:0 0 auto 0;width:100%;height:66%}
+@media(min-width:601px){.scene{min-height:600px}}
+.chk{position:absolute;right:2%;bottom:3%;width:min(350px,80%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 30px rgba(22,35,58,.14)}
+.chk h3{font-size:19px;margin-bottom:6px}
+.chk ul{list-style:none;margin:8px 0 12px;padding:0;font-size:15px}
+.chk li label{display:flex;gap:8px;align-items:flex-start;cursor:pointer;padding:3px 0}
+.chk input{accent-color:var(--teal);width:18px;height:18px;margin-top:3px;flex:0 0 auto}
+.mode{display:flex;gap:6px;margin-bottom:8px}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.times button{padding:0}
+.times button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.conf{margin-top:10px;font-size:14px;color:var(--teald);font-weight:700;min-height:22px}
+@media(max-width:600px){nav .links{display:none}.scene{min-height:0}.scene svg{position:relative;height:220px;inset:auto}.chk{position:relative;right:auto;bottom:auto;width:100%;margin-top:-26px}}
+.sec h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 26px;max-width:42em}
+.areas{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.ac{border:1px solid var(--line);border-top:3px solid var(--brass);border-radius:14px;padding:22px;background:var(--card)}
+.ac svg{width:40px;height:40px}
+.ac h3{font-size:22px;margin:10px 0 6px}.ac p{margin:0;color:var(--mute);font-size:15px}
+.ac ul{margin:10px 0 0;padding-left:18px;font-size:15px}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:10px}
+.steps h3{font-size:20px;margin-bottom:4px}.steps p{margin:0;color:var(--mute);font-size:15px}
+.team{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tm{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.tm .av{flex:0 0 64px;height:64px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-family:Newsreader,serif;font-size:24px;font-weight:600;border:2px solid var(--brass)}
+.tm h3{font-size:20px}.tm p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font-weight:700;cursor:pointer;font-size:17px}.faq p{color:var(--mute);margin:8px 0 0}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.info div{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--card)}
+.info h3{font-size:20px;margin-bottom:6px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:3px 0}.hours td:last-child{text-align:right;white-space:nowrap}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+</style>
+</head>
+<body>
+
+<div class="demo"><a href="index.html" style="color:inherit;font-weight:700">← Lopes Studio</a> · Modelo de demonstração · nomes, OAB e horários são exemplos</div>
+
+<header class="hero band">
+ <div class="wrap">
+  <nav><div class="logo"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="32" width="32" height="4" rx="1" fill="#b08a3e"/><path d="M20 4L4 12h32z" fill="#b08a3e"/><g fill="#1f7a74"><rect x="8" y="14" width="4" height="16"/><rect x="18" y="14" width="4" height="16"/><rect x="28" y="14" width="4" height="16"/></g></svg>Valença &amp; Ribeiro</div>
+   <div class="links"><a href="#areas">Áreas de atuação</a><a href="#como">Como funciona</a><a href="#equipe">Equipe</a><a href="#onde">Onde estamos</a></div></nav>
+  <div class="hgrid">
+   <div>
+    <h1>Advocacia na Lapa, explicada em linguagem simples</h1>
+    <p>Trabalhista, família, consumidor e previdenciário. Você fala direto com o advogado responsável e recebe cada andamento do processo pelo WhatsApp.</p>
+    <a class="btn p" href="#comecar">Agendar primeira conversa</a> <a class="btn s" href="#areas">Áreas de atuação</a>
+    <div class="glabel" id="comecar">Por onde começar? Qual é a sua situação?</div>
+    <div class="sit" id="sit"></div>
+   </div>
+   <div class="scene">
+    <svg viewBox="0 0 560 480" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+     <circle cx="300" cy="215" r="195" fill="#b08a3e" opacity=".12"/>
+     <circle cx="300" cy="215" r="140" fill="#1f7a74" opacity=".12"/>
+     <path d="M150 120h110l24 26h156v230H150z" fill="#16233a"/>
+     <rect x="186" y="80" width="210" height="270" rx="6" fill="#ffffff" stroke="#16233a" stroke-width="4" transform="rotate(-6 290 215)"/>
+     <g transform="rotate(-6 290 215)" stroke-linecap="round">
+      <path d="M214 120h120" stroke="#16233a" stroke-width="7"/>
+      <g stroke="#c9cfdb" stroke-width="6"><path d="M246 168h120M246 214h100M246 260h112M246 306h80"/></g>
+      <g fill="none" stroke="#1f7a74" stroke-width="5"><path d="M214 164l8 8 14-16M214 210l8 8 14-16"/></g>
+      <g fill="none" stroke="#b08a3e" stroke-width="4"><rect x="212" y="250" width="20" height="20" rx="4"/><rect x="212" y="296" width="20" height="20" rx="4"/></g>
+     </g>
+     <path d="M140 190h320l-26 186H166z" fill="#22355a"/>
+     <rect x="270" y="200" width="60" height="12" rx="6" fill="#b08a3e"/>
+    </svg>
+    <div class="chk" aria-live="polite">
+     <h3 id="ct">Escolha sua situação ao lado</h3>
+     <div id="cd" style="font-size:15px;color:var(--mute)">Mostramos o que separar antes da primeira conversa e os próximos horários.</div>
+     <ul id="cl" hidden></ul>
+     <div id="ag" hidden>
+      <div class="mode" id="mode"><button type="button" data-m="0" aria-pressed="true">Por vídeo</button><button type="button" data-m="1" aria-pressed="false">No escritório</button></div>
+      <div class="times" id="times"></div>
+     </div>
+     <div class="conf" id="conf"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band sec" id="areas"><div class="wrap">
+ <h2>Áreas de atuação</h2>
+ <p class="lead">Atendemos pessoas físicas e pequenas empresas da Zona Oeste e de toda São Paulo, presencialmente ou por vídeo.</p>
+ <div class="areas" id="areasg"></div>
+</div></section>
+
+<section class="band sec" id="como" style="background:var(--cream)"><div class="wrap">
+ <h2>Como funciona</h2>
+ <p class="lead">Sem juridiquês e sem surpresa: você sabe em que etapa o seu caso está.</p>
+ <ol class="steps">
+  <li><h3>Primeira conversa</h3><p>Você conta o que aconteceu, por vídeo ou no escritório, e tira as dúvidas iniciais.</p></li>
+  <li><h3>Análise dos documentos</h3><p>Avaliamos o caso e explicamos os caminhos possíveis, com prós e contras.</p></li>
+  <li><h3>Proposta por escrito</h3><p>Contrato de honorários claro, assinado antes de qualquer providência.</p></li>
+  <li><h3>Acompanhamento</h3><p>Cada andamento do processo chega no seu WhatsApp, em português simples.</p></li>
+ </ol>
+</div></section>
+
+<section class="band sec" id="equipe"><div class="wrap">
+ <h2 style="margin-bottom:18px">Equipe</h2>
+ <div class="team">
+  <div class="tm"><div class="av">MV</div><div><h3>Dra. Marina Valença</h3><p>OAB/SP 000.000 (exemplo) · Trabalhista e consumidor</p></div></div>
+  <div class="tm"><div class="av">PR</div><div><h3>Dr. Paulo Ribeiro</h3><p>OAB/SP 000.001 (exemplo) · Família e previdenciário</p></div></div>
+ </div>
+</div></section>
+
+<section class="band sec faq" style="padding-top:0"><div class="wrap">
+ <h2 style="margin-bottom:14px">Perguntas frequentes</h2>
+ <details open><summary>Como são definidos os honorários?</summary><p>Seguem a tabela da OAB/SP e são combinados por escrito depois da análise do caso, antes de qualquer providência.</p></details>
+ <details><summary>Atendem por vídeo?</summary><p>Sim. A primeira conversa e as reuniões de acompanhamento podem ser por vídeo, com hora marcada.</p></details>
+ <details><summary>Posso mandar documentos pelo WhatsApp?</summary><p>Pode. O atendimento automático recebe os arquivos, organiza e avisa o advogado responsável, 24 horas por dia.</p></details>
+</div></section>
+
+<section class="band sec" id="onde" style="padding-top:0"><div class="wrap">
+ <h2 style="margin-bottom:20px">Onde estamos</h2>
+ <div class="info">
+  <div><h3>Endereço</h3>Rua de Exemplo, 789, conj. 52<br>Lapa, Zona Oeste, São Paulo<br>Perto da estação Lapa</div>
+  <div><h3>Horário</h3><table class="hours"><tr><td>Seg a sex</td><td>9h às 18h</td></tr><tr><td>Por vídeo</td><td>até 20h</td></tr><tr><td>Sábado</td><td>com hora marcada</td></tr></table></div>
+  <div><h3>Contato</h3>WhatsApp (11) 90000-0000<br>Telefone (11) 3000-0000</div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <div><div class="logo">Valença &amp; Ribeiro Advogados</div><div style="font-size:14px;opacity:.8">Sociedade de advogados · OAB/SP 00.000 (exemplo) · Conteúdo informativo, conforme o Provimento 205/2021 do CFOAB<br>Site e atendimento automático: Lopes Studio · (11) 91096-8937</div></div>
+ <a class="btn p" href="#comecar">Agendar conversa</a>
+</div></footer>
+<a class="btn p float" href="#comecar">WhatsApp</a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ic={trab:'<rect x="6" y="14" width="28" height="20" rx="3" fill="none" stroke="#1f7a74" stroke-width="3"/><path d="M15 14v-4h10v4" fill="none" stroke="#1f7a74" stroke-width="3"/>',fam:'<circle cx="14" cy="14" r="5" fill="#b08a3e"/><circle cx="27" cy="14" r="5" fill="#1f7a74"/><path d="M5 34c1-8 17-8 18 0M18 34c1-8 17-8 18 0" fill="none" stroke="#16233a" stroke-width="3"/>',cons:'<path d="M8 10h4l4 16h14l4-12H14" fill="none" stroke="#1f7a74" stroke-width="3" stroke-linejoin="round"/><circle cx="18" cy="32" r="2.5" fill="#b08a3e"/><circle cx="28" cy="32" r="2.5" fill="#b08a3e"/>',prev:'<circle cx="20" cy="20" r="14" fill="none" stroke="#1f7a74" stroke-width="3"/><path d="M20 11v9l6 4" fill="none" stroke="#b08a3e" stroke-width="3" stroke-linecap="round"/>',inv:'<path d="M8 32V16l12-8 12 8v16z" fill="none" stroke="#1f7a74" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="22" width="8" height="10" fill="#b08a3e"/>',ctr:'<rect x="9" y="5" width="22" height="30" rx="3" fill="none" stroke="#1f7a74" stroke-width="3"/><path d="M14 13h12M14 19h12M14 25h7" stroke="#b08a3e" stroke-width="3" stroke-linecap="round"/>'};
+const A=[["trab","Trabalhista","Para quem foi demitido, não recebeu direitos ou precisa revisar um acordo.",["Rescisão e verbas","Horas extras","Acordos"]],["fam","Família","Conversas difíceis conduzidas com cuidado e discrição.",["Divórcio","Pensão","Guarda"]],["cons","Consumidor","Problemas com bancos, lojas, planos e companhias.",["Cobrança indevida","Negativação","Produto com defeito"]],["prev","Previdenciário","Orientação para pedidos e revisões junto ao INSS.",["Aposentadoria","Auxílios","Revisões"]],["inv","Inventário","Partilha de bens em cartório ou na Justiça.",["Inventário","Testamento","Partilha"]],["ctr","Contratos","Para pessoas e pequenas empresas da região.",["Elaboração","Revisão","Locação"]]];
+$("areasg").innerHTML=A.map(a=>`<div class="ac"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[a[0]]}</svg><h3>${a[1]}</h3><p>${a[2]}</p><ul>${a[3].map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+const S=[["Fui demitido",["Carteira de trabalho (digital serve)","Termo de rescisão, se tiver","Últimos holerites","Prints ou e-mails importantes"]],["Divórcio ou pensão",["Certidão de casamento ou nascimento dos filhos","Comprovante de renda","Lista de bens, se houver"]],["Cobrança indevida",["Fatura ou boleto cobrado","Protocolos de atendimento","Prints da negativação, se houver"]],["Aposentadoria",["Extrato do CNIS (Meu INSS)","Carteiras de trabalho","Carta do INSS, se tiver"]],["Inventário",["Certidão de óbito","Documentos dos herdeiros","Lista de bens e contas"]]];
+const H=[["Seg 10:00","Seg 16:00","Ter 19:00","Qua 11:30","Qui 18:30","Sex 09:30"],["Seg 14:00","Ter 10:00","Qua 15:00","Qui 09:30","Sex 14:30","Sáb 10:00"]];const busy=[[1,4],[0,3]];
+let si=null,m=0,t=null;
+const render=()=>{
+ $("sit").innerHTML=S.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${si===i}">${x[0]}</button>`).join("");
+ if(si===null)return;
+ $("ct").textContent=S[si][0]+": o que separar";
+ $("cd").textContent="Marque o que você já tem. O que faltar, ajudamos a conseguir.";
+ $("cl").hidden=false;$("cl").innerHTML=S[si][1].map((d,i)=>`<li><label><input type="checkbox">${d}</label></li>`).join("");
+ $("ag").hidden=false;
+ [...$("mode").children].forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===m));
+ $("times").innerHTML=H[m].map((h,i)=>`<button type="button" data-t="${i}" aria-pressed="${t===i}" ${busy[m].includes(i)?"disabled":""}>${h}</button>`).join("");
+ $("conf").textContent=t===null?"Escolha um horário para a primeira conversa":`Conversa ${m?"no escritório":"por vídeo"} reservada: ${H[m][t]}. Confirmação chega no WhatsApp.`;
+};
+$("sit").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;si=+b.dataset.i;t=null;render()});
+$("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;m=+b.dataset.m;t=null;render()});
+$("times").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;t=+b.dataset.t;render()});
+render();
+}
+</script>
+</body>
+</html>
