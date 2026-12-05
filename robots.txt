@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://lopes-studio-livid.vercel.app/sitemap.xml
