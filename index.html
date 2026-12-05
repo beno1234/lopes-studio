@@ -130,7 +130,7 @@ details p{color:var(--muted);margin-top:12px;max-width:70ch}
 .alt-mail{margin-top:18px;font-size:15px;opacity:.85}.alt-mail a,footer a{text-decoration:underline;text-underline-offset:3px}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:640px;margin:22px auto 0;text-align:left}
 .contact label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;color:#fff}
-.contact label span{font-weight:400;opacity:.7}
+.contact label em{font-style:normal;font-weight:400;opacity:.7}
 .contact input,.contact select,.contact textarea{font:inherit;font-weight:400;padding:12px 14px;border-radius:14px;border:1px solid #2E6058;background:#fff;color:var(--ink)}
 .contact .full{grid-column:1/-1}.contact button{justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:600}
 .contact .hp{position:absolute;left:-9999px;width:1px;height:1px}
@@ -275,7 +275,7 @@ footer{background:var(--deep);color:#9FC2B8;text-align:center;padding:0 0 40px;f
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Seu nome<input type="text" name="nome" required autocomplete="name"></label>
       <label>WhatsApp<input type="tel" name="whatsapp" required autocomplete="tel" placeholder="(11) 90000-0000"></label>
-      <label>E-mail <span>(opcional)</span><input type="email" name="email" autocomplete="email"></label>
+      <label><span class="lb">E-mail <em>(opcional)</em></span><input type="email" name="email" autocomplete="email"></label>
       <label>Tipo de negócio
         <select name="negocio" required>
           <option value="">Escolha</option>
